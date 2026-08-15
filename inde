@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Addresses</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0d0d0d;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 40px 15px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 550px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .coin {
+      background: #191919;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+
+    .coin-name {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .address {
+      background: #252525;
+      padding: 12px;
+      border-radius: 8px;
+      word-break: break-all;
+      font-size: 14px;
+      color: #cccccc;
+      margin-bottom: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #000000;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .copied {
+      margin-top: 8px;
+      text-align: center;
+      color: #8cff8c;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>My Crypto Addresses</h1>
+
+    <div class="coin">
+      <div class="coin-name">Bitcoin</div>
+      <div class="address">
+        bc1q0zvedjxy7vamm7mznnk3yj3ntwcda2jwdgsv7m
+      </div>
+      <button onclick="copyAddress('bc1q0zvedjxy7vamm7mznnk3yj3ntwcda2jwdgsv7m', this)">
+        Copy Bitcoin Address
+      </button>
+      <div class="copied">Copied!</div>
+    </div>
+
+    <div class="coin">
+      <div class="coin-name">Ethereum</div>
+      <div class="address">
+        0x9EF9f593cb77e9f894Bf257BC2b8503E09670Bf5
+      </div>
+      <button onclick="copyAddress('0x9EF9f593cb77e9f894Bf257BC2b8503E09670Bf5', this)">
+        Copy Ethereum Address
+      </button>
+      <div class="copied">Copied!</div>
+    </div>
+
+    <div class="coin">
+      <div class="coin-name">Solana</div>
+      <div class="address">
+        48DwrH8mjK2KCGAfXZdRFBfF6YbdgByUGcdgfMrppwAP
+      </div>
+      <button onclick="copyAddress('48DwrH8mjK2KCGAfXZdRFBfF6YbdgByUGcdgfMrppwAP', this)">
+        Copy Solana Address
+      </button>
+      <div class="copied">Copied!</div>
+    </div>
+
+    <div class="coin">
+      <div class="coin-name">Litecoin</div>
+      <div class="address">
+        LZ2shoDFtygZyPt9ATRv3SmDpGPPzkkSxZ
+      </div>
+      <button onclick="copyAddress('LZ2shoDFtygZyPt9ATRv3SmDpGPPzkkSxZ', this)">
+        Copy Litecoin Address
+      </button>
+      <div class="copied">Copied!</div>
+    </div>
+
+    <div class="coin">
+      <div class="coin-name">TON</div>
+      <div class="address">
+        UQBEasffnO7oBjGjdEsnyQhaUygSUn3khVEnSOCJGJSq2Uby
+      </div>
+      <button onclick="copyAddress('UQBEasffnO7oBjGjdEsnyQhaUygSUn3khVEnSOCJGJSq2Uby', this)">
+        Copy TON Address
+      </button>
+      <div class="copied">Copied!</div>
+    </div>
+
+  </div>
+
+  <script>
+    function copyAddress(address, button) {
+      navigator.clipboard.writeText(address).then(function() {
+        const message = button.nextElementSibling;
+        message.style.display = "block";
+
+        setTimeout(function() {
+          message.style.display = "none";
+        }, 1500);
+      });
+    }
+  </script>
+
+</body>
+</html>
